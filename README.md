@@ -1,122 +1,74 @@
-# Rao Hasnain - Portfolio Website
+# Hasnain Tahir - Portfolio
 
-A professional portfolio website built with HTML, CSS, JavaScript, and Bootstrap.
+A responsive personal portfolio website built with HTML, CSS, JavaScript, and Bootstrap. The site includes a short animated splash screen, portfolio sections, and a dark/light theme toggle.
 
-## 📁 Project Structure
+## Getting started
 
-```
-portfolio/
-├── public/                          # All static files served to clients
-│   ├── index.html                  # Home page (main portfolio)
-│   ├── potifoile2about.html        # About page
-│   ├── potifoile2contant.html      # Contact & Projects page
-│   ├── potifoile2skill.html        # Skills page
-│   ├── css/                        # Stylesheets
-│   │   ├── bootstrap.min.css       # Bootstrap framework
-│   │   └── style.css               # Custom styles
-│   ├── js/                         # JavaScript files
-│   │   └── main.js                 # Main JavaScript (formerly java.js)
-│   ├── images/                     # Image assets
-│   │   └── pick/                   # Portfolio images
-│   └── bootstrap-icons/            # Icon library
-│       └── bootstrap-icons.min.css # Icon styles
-├── server.js                        # Node.js server file
-├── package.json                     # Project configuration
-└── README.md                        # This file
+### Requirements
 
-```
+- Node.js
 
-## 🚀 How to Run
+### Run locally
 
-### Prerequisites
-- Node.js v12 or higher installed
+From the project directory, start the built-in Node.js server:
 
-### Steps
-
-1. **Navigate to project directory:**
-   ```bash
-   cd "f:\rao hasnain\potfoileo"
-   ```
-
-2. **Start the server:**
-   ```bash
-   node server.js
-   ```
-
-3. **Open in browser:**
-   ```
-   http://localhost:3000
-   ```
-
-### Server Output
-You should see:
-```
-╔════════════════════════════════════════════════════╗
-║   🚀 Portfolio Server Running Successfully!        ║
-║                                                    ║
-║   📍 Server Address:                               ║
-║      http://localhost:3000                         ║
-║                                                    ║
-║   📁 Serving from: ./public                        ║
-║   ⌚ Waiting for connections...                    ║
-║   Press Ctrl+C to stop the server                 ║
-╚════════════════════════════════════════════════════╝
-```
-
-## 📄 Pages
-
-- **Home** (`/`) - Hero section with introduction
-- **About** (`/about`) - About me section with skills
-- **Skills** (`/skills`) - Technical skills with proficiency levels
-- **Projects** (`/projects`) - Portfolio projects showcase
-- **Contact** (`/contact`) - Contact form and information
-
-## 🎨 Features
-
-- ✅ Responsive design (Mobile, Tablet, Desktop)
-- ✅ Dark/Light theme toggle
-- ✅ Bootstrap Icons integration
-- ✅ Professional UI with animations
-- ✅ Smooth scrolling and transitions
-- ✅ Optimized image loading
-- ✅ Clean file structure
-
-## 🛠️ Technologies Used
-
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+)
-- **Framework:** Bootstrap 5
-- **Icons:** Bootstrap Icons
-- **Backend:** Node.js (HTTP)
-- **Server:** Built-in Node.js HTTP module (no external dependencies)
-
-## 📝 Notes
-
-- All static files are served from the `public/` directory
-- Server runs on port 3000 by default (can be changed with PORT environment variable)
-- No external npm dependencies required - uses only Node.js built-in modules
-
-## 🚨 Troubleshooting
-
-### Port Already in Use
-If you see "EADDRINUSE" error:
 ```bash
-# Kill process on port 3000
-netstat -ano | findstr :3000
-taskkill /PID <PID> /F
-
-# Or use a different port
-PORT=3001 node server.js
+npm start
 ```
 
-### Images Not Loading
-Check that all image files are in `public/images/pick/` directory
+Then open [http://localhost:3000](http://localhost:3000) in your browser. You can also run the server with `node server.js`.
 
-## 📧 Contact
-- Email: hasnanrao50@gmail.com
-- Phone: +92 341 35008388
-- Location: Bhakkar, Pakistan
+To use a different port, set the `PORT` environment variable before starting the server. For example, in PowerShell:
 
----
+```powershell
+$env:PORT = 3001
+npm start
+```
 
-**Created by:** Rao Hasnain  
-**Last Updated:** May 2026
+## Pages and routes
+
+The portfolio is served from `public/`.
+
+| Route | Content |
+| --- | --- |
+| `/` | Home page and portfolio sections |
+| `/about` | About route |
+| `/projects` or `/portfolio` | Projects route |
+| `/skills` | Skills route |
+| `/contact` | Contact route |
+
+These routes are mapped by `server.js`. If the mapped page file is unavailable, the server falls back to the home page. Other unknown routes without a file extension also fall back to the home page.
+
+## Features
+
+- Responsive layout for mobile, tablet, and desktop
+- Animated splash screen with a skip button and automatic dismissal
+- Splash animations respect the browser's reduced-motion preference
+- Dark and light themes, with the selected theme saved in the browser
+- Portfolio sections for introduction, about, projects, skills, and contact
+- Bootstrap 5 components and Bootstrap Icons
+- Node.js HTTP server with no external npm dependencies
+
+## Project structure
+
+```text
+.
+├── package.json
+├── server.js
+├── README.md
+└── public/
+    ├── index.html
+    ├── css/
+    │   ├── bootstrap.min.css
+    │   └── style.css
+    ├── js/
+    │   └── main.js
+    ├── bootstrap-icons/
+    └── images/
+```
+
+## Technologies
+
+- HTML5, CSS3, and JavaScript
+- Bootstrap 5 and Bootstrap Icons
+- Node.js built-in HTTP module

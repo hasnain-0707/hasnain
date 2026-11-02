@@ -1,5 +1,23 @@
 // Theme Toggle Logic
 document.addEventListener("DOMContentLoaded", () => {
+    const splashScreen = document.querySelector("#splash-screen");
+
+    if (splashScreen) {
+        let splashTimeout;
+
+        const dismissSplash = () => {
+            window.clearTimeout(splashTimeout);
+            splashScreen.classList.add("is-leaving");
+            window.setTimeout(() => splashScreen.remove(), 500);
+        };
+
+        splashScreen.querySelector(".splash-skip").addEventListener("click", dismissSplash);
+        splashTimeout = window.setTimeout(
+            dismissSplash,
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 1300
+        );
+    }
+
     document.querySelectorAll(".tech-card-grid").forEach(cardGrid => {
         const cards = Array.from(cardGrid.children);
         const duplicateCards = document.createDocumentFragment();
