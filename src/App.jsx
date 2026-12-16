@@ -10,6 +10,7 @@ import Services from "./components/Services.jsx";
 import Skills from "./components/Skills.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
+import Feedback from "./components/Feedback.jsx";
 
 function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -291,6 +292,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Feedback />
     </>
   );
 }
