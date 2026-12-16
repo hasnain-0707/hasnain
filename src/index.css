@@ -1413,3 +1413,22 @@ html[data-theme="light"] .feedback-star.active { color: #f59e0b; }
   .feedback-tab, .feedback-panel, .feedback-success-icon { animation: none; }
   .feedback-tab, .feedback-star, .feedback-chip, .feedback-close { transition: none; }
 }
+
+/* Email delivery states (feedback + contact forms) */
+.btn:disabled { opacity: 0.65; cursor: wait; transform: none; box-shadow: none; }
+.btn:disabled::after { display: none; }
+.feedback-send-error, .form-send-error {
+  margin: 0 0 16px; line-height: 1.55;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.1);
+  border-radius: 12px; padding: 12px 14px;
+}
+.feedback-send-error a, .form-send-error a {
+  color: inherit; font-weight: 700; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-theme="light"] .feedback-send-error,
+html[data-theme="light"] .form-send-error {
+  border-color: rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.07);
+}

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
-const EMAIL = "hasnanrao50@gmail.com";
+import { EMAIL, sendEmail, mailtoFallback } from "../lib/email.js";
 const CATEGORIES = ["Design", "Projects", "Skills", "Overall"];
 const RATING_LABELS = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
 
@@ -33,6 +32,8 @@ export default function Feedback() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
   const tabRef = useRef(null);
   const closeRef = useRef(null);
   const wasOpenRef = useRef(false);
@@ -50,6 +51,7 @@ export default function Feedback() {
         if (tabRef.current) tabRef.current.focus();
         if (sent) {
           setSent(false);
+          setSendError("");
           setRating(0);
           setHoverRating(0);
           setCategory("Overall");
@@ -77,6 +79,7 @@ export default function Feedback() {
   const update = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
+    setSendError("");
   };
 
   const onStarKeyDown = (event) => {
@@ -89,10 +92,12 @@ export default function Feedback() {
     }
   };
 
-  // Honest behaviour, same as the contact form: no backend, so the
-  // visitor's email app opens with the feedback pre-filled.
-  const handleSubmit = (event) => {
+  // Delivered straight to Hasnain's Gmail via FormSubmit (see
+  // src/lib/email.js). If delivery fails, the visitor gets an
+  // email-app fallback link so the feedback is never lost.
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (sending) return;
     const name = form.name.trim();
     const email = form.email.trim();
     const message = form.message.trim();
@@ -103,20 +108,42 @@ export default function Feedback() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
-    const lines = [
-      "Rating: " + (rating ? rating + " / 5 (" + RATING_LABELS[rating] + ")" : "Not rated"),
-      "Category: " + category,
-      "",
-      message,
-      "",
-      "— " + (name || "Anonymous visitor") + (email ? " (" + email + ")" : ""),
-    ];
-    const subject = encodeURIComponent("Portfolio Feedback");
-    const body = encodeURIComponent(lines.join("\n"));
-    window.location.href =
-      "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
-    setSent(true);
+    setSending(true);
+    setSendError("");
+    try {
+      await sendEmail(
+        {
+          name: name || "Anonymous visitor",
+          email: email || "Not provided",
+          rating: rating
+            ? rating + " / 5 (" + RATING_LABELS[rating] + ")"
+            : "Not rated",
+          category,
+          message,
+        },
+        "Portfolio Feedback"
+      );
+      setSent(true);
+    } catch (error) {
+      setSendError(
+        "Sorry, the feedback could not be sent just now. Please try again, or send it with your email app below."
+      );
+    } finally {
+      setSending(false);
+    }
   };
+
+  const fallbackHref = mailtoFallback("Portfolio Feedback", [
+    "Rating: " +
+      (rating ? rating + " / 5 (" + RATING_LABELS[rating] + ")" : "Not rated"),
+    "Category: " + category,
+    "",
+    form.message.trim(),
+    "",
+    "— " +
+      (form.name.trim() || "Anonymous visitor") +
+      (form.email.trim() ? " (" + form.email.trim() + ")" : ""),
+  ]);
 
   const shownRating = hoverRating || rating;
 
@@ -175,14 +202,14 @@ export default function Feedback() {
                 <span className="feedback-success-icon" aria-hidden="true">
                   ✓
                 </span>
-                <h2 id="feedback-title">Thanks for your feedback!</h2>
+                <h2 id="feedback-title">Feedback sent — thank you!</h2>
                 <p>
-                  Your email app should open with the feedback ready — just
-                  press Send there and it will reach me.
+                  Your feedback has been sent to my Gmail. I read every
+                  message and use it to make the portfolio better.
                 </p>
                 <p className="feedback-success-note">
-                  If the email app did not open, you can write to me directly
-                  at <a href={"mailto:" + EMAIL}>{EMAIL}</a>.
+                  Want to say more? Write to me directly at{" "}
+                  <a href={"mailto:" + EMAIL}>{EMAIL}</a>.
                 </p>
                 <button type="button" className="btn" onClick={close}>
                   Done
@@ -304,12 +331,28 @@ export default function Feedback() {
                     </p>
                   )}
 
-                  <button className="btn feedback-submit" type="submit">
-                    Send Feedback <span aria-hidden="true">&rarr;</span>
+                  {sendError && (
+                    <p className="field-error feedback-send-error" role="alert">
+                      {sendError}{" "}
+                      <a href={fallbackHref}>Send with your email app</a>
+                    </p>
+                  )}
+                  <button
+                    className="btn feedback-submit"
+                    type="submit"
+                    disabled={sending}
+                    aria-busy={sending}
+                  >
+                    {sending ? (
+                      "Sending..."
+                    ) : (
+                      <>
+                        Send Feedback <span aria-hidden="true">&rarr;</span>
+                      </>
+                    )}
                   </button>
                   <p className="feedback-note">
-                    This opens your email app with the feedback ready to send
-                    to me.
+                    Your feedback goes straight to my Gmail inbox.
                   </p>
                 </form>
               </>

@@ -1,8 +1,7 @@
 import { useState } from "react";
 import SectionHead from "./SectionHead.jsx";
 import BgWord from "./BgWord.jsx";
-
-const EMAIL = "hasnanrao50@gmail.com";
+import { EMAIL, sendEmail, mailtoFallback } from "../lib/email.js";
 
 const CONTACT_ITEMS = [
   {
@@ -29,12 +28,16 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [note, setNote] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
   const [copied, setCopied] = useState(false);
 
   const update = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
     setSent(false);
+    setSendError("");
+    setNote("");
   };
 
   const copyEmail = async () => {
@@ -52,10 +55,11 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2200);
   };
 
-  // Honest behaviour — opens the visitor's email app with the message
-  // pre-filled. Nothing is fake-submitted.
-  const handleSubmit = (event) => {
+  // Delivered straight to Hasnain's Gmail via FormSubmit (see
+  // src/lib/email.js), with an email-app fallback if delivery fails.
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (sending) return;
     const name = form.name.trim();
     const email = form.email.trim();
     const message = form.message.trim();
@@ -71,18 +75,35 @@ export default function Contact() {
       setSent(false);
       return;
     }
-    const subject = encodeURIComponent("Portfolio contact from " + name);
-    const body = encodeURIComponent(
-      message + "\n\n— " + name + " (" + email + ")"
-    );
-    window.location.href =
-      "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
-    setSent(true);
-    setNote(
-      "Your email app should open with the message ready — just press Send there. " +
-        "If it does not open, copy my email on the left and write to me directly."
-    );
+    setSending(true);
+    setSendError("");
+    setNote("");
+    try {
+      await sendEmail(
+        { name, email, message },
+        "Portfolio Contact from " + name
+      );
+      setSent(true);
+      setNote("Your message has been sent to my Gmail. I will reply soon.");
+      setForm({ name: "", email: "", message: "" });
+    } catch (error) {
+      setSent(false);
+      setSendError(
+        "Sorry, the message could not be sent just now. Please try again, or send it with your email app below."
+      );
+    } finally {
+      setSending(false);
+    }
   };
+
+  const fallbackHref = mailtoFallback(
+    "Portfolio Contact from " + (form.name.trim() || "a visitor"),
+    [
+      form.message.trim(),
+      "",
+      "— " + form.name.trim() + " (" + form.email.trim() + ")",
+    ]
+  );
 
   return (
     <section id="contact" className="section">
@@ -92,7 +113,7 @@ export default function Contact() {
           num="05"
           label="Get In Touch"
           title="Let&rsquo;s build something great"
-          sub="Have a project in mind, a question, or an opportunity? Message me on WhatsApp, send an email, or use the form — it opens your email app with the message ready to send."
+          sub="Have a project in mind, a question, or an opportunity? Message me on WhatsApp, send an email, or use the form — your message goes straight to my Gmail inbox."
         />
         <div className="contact-grid">
           <div className="contact-info">
@@ -154,14 +175,31 @@ export default function Contact() {
               onChange={update("message")}
             />
             {errors.message && <p className="field-error">{errors.message}</p>}
-            <button className="btn" type="submit">
-              Send Message <span aria-hidden="true">&rarr;</span>
+            {sendError && (
+              <p className="field-error form-send-error" role="alert">
+                {sendError}{" "}
+                <a href={fallbackHref}>Send with your email app</a>
+              </p>
+            )}
+            <button
+              className="btn"
+              type="submit"
+              disabled={sending}
+              aria-busy={sending}
+            >
+              {sending ? (
+                "Sending..."
+              ) : (
+                <>
+                  Send Message <span aria-hidden="true">&rarr;</span>
+                </>
+              )}
             </button>
             <p
               className={`form-note${sent ? " form-note-success" : ""}`}
               role="status"
             >
-              {sent && <strong>✓ Ready to send. </strong>}
+              {sent && <strong>✓ Message sent. </strong>}
               {note}
             </p>
           </form>
