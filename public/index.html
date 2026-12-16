@@ -46,570 +46,243 @@
     }
     </script>
 
-    <!-- Google Fonts: Space Grotesk (Headings) & Poppins (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- CSS Stylesheets -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
 </head>
 
-<body class="dark-theme">
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Top Scroll Progress Bar -->
-    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
-
-    <!-- Desktop Custom Cursor -->
-    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
-    <div id="cursor-follower" class="cursor-follower" aria-hidden="true"></div>
-
-    <!-- Ambient Glow & Subtle Noise Overlay -->
-    <div class="ambient-glow glow-1" aria-hidden="true"></div>
-    <div class="ambient-glow glow-2" aria-hidden="true"></div>
-    <div class="noise-overlay" aria-hidden="true"></div>
-
-    <!-- Enhanced Splash Screen / Preloader -->
-    <div id="splash-screen" class="splash-screen" role="status" aria-label="Portfolio loading screen">
-        <div class="splash-backdrop" aria-hidden="true"></div>
-        <div class="splash-content">
-            <div class="splash-mark-wrap">
-                <div class="splash-ring" aria-hidden="true"></div>
-                <div class="splash-mark" aria-hidden="true">HT<span>.</span></div>
-            </div>
-            <p class="splash-eyebrow">HASNAIN TAHIR</p>
-            <p class="splash-caption">Building thoughtful digital experiences</p>
-            <div class="splash-loader" aria-hidden="true"><span></span></div>
-            <div class="splash-counter"><span id="splash-counter-num">0</span>%</div>
-        </div>
-        <button class="splash-skip" type="button">Skip intro <i class="bi bi-arrow-right ms-1"></i></button>
-    </div>
-
-    <!-- Global Floating Contact Notification Alert -->
-    <div id="contact-notification" class="alert d-none position-fixed top-0 start-50 translate-middle-x mt-3 w-100 shadow" style="max-width: 520px; z-index: 1090;" role="alert" aria-live="assertive"></div>
-
-    <!-- Floating Glassmorphic Navigation Bar -->
-    <nav class="navbar navbar-expand-md navmain position-fixed top-0 z-3 px-3 py-2">
-        <div class="container-fluid">
-            <!-- Brand Logo -->
-            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
-                <span class="fw-bold fs-4 text-primary d-inline d-sm-none">HT<span class="text-white">.</span></span>
-                <span class="fw-bold fs-4 text-primary d-none d-sm-inline">Hasnain Tahir<span class="text-white">.</span></span>
-            </a>
-
-            <!-- Mobile Hamburger Toggle -->
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <i class="bi bi-list fs-1 text-primary"></i>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="#home">Hasnain Tahir<span>.</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                <span></span><span></span><span></span>
             </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a class="btn btn-small nav-cta" href="#contact">Hire Me</a>
+        </nav>
+    </header>
 
-            <!-- Navbar Links & Actions -->
-            <div class="collapse navbar-collapse justify-content-between" id="navbarContent">
-                <!-- Navigation Links -->
-                <ul class="navbar-nav mx-auto text-center my-3 my-md-0">
-                    <li class="nav-item">
-                        <a class="nav-link nav2" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav2" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav2" href="#projects">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav2" href="#skills">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link nav2" href="#contact">Contact</a>
-                    </li>
-                </ul>
-
-                <!-- Theme Toggle & Hire Me CTA -->
-                <div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3">
-                    <button class="btn theme-toggle" title="Switch theme" type="button" aria-label="Toggle dark/light theme">
-                        <i class="bi bi-moon-fill" aria-hidden="true"></i>
-                    </button>
-                    <a href="#contact" class="btn btn-primary btn1 px-4 fw-semibold w-100 w-md-auto">Hire Me</a>
+    <main id="main">
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text reveal">
+                    <p class="eyebrow">Hello, I am</p>
+                    <h1>Hasnain Tahir</h1>
+                    <p class="hero-role">MERN Stack Developer</p>
+                    <p class="hero-intro">I build fast, responsive web applications with React, Node.js, Express.js and MongoDB — clean interfaces on the frontend, reliable APIs and databases on the backend.</p>
+                    <div class="hero-actions">
+                        <a class="btn" href="#projects">View Projects</a>
+                        <a class="btn btn-outline" href="#contact">Contact Me</a>
+                    </div>
+                    <ul class="socials" aria-label="Social links">
+                        <li><a href="https://github.com/hasnain-0707" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/rao-hasnain" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://wa.me/923413500838" target="_blank" rel="noopener">WhatsApp</a></li>
+                        <li><a href="mailto:hasnanrao50@gmail.com">Email</a></li>
+                    </ul>
+                </div>
+                <div class="hero-photo reveal">
+                    <img src="images/pick/hasnain.png" alt="Hasnain Tahir — MERN Stack Developer" width="559" height="683">
+                    <p class="hero-badge">React &middot; Node.js &middot; MongoDB</p>
                 </div>
             </div>
-        </div>
-    </nav>
+        </section>
 
-    <!-- Professional Hero Section with Interactive 3D Canvas -->
-    <section id="home" class="hero-wrapper position-relative overflow-hidden">
-        <!-- Three.js 3D Interactive Background Canvas Container -->
-        <div id="hero-three-container" class="hero-three-container" aria-hidden="true"></div>
-
-        <div class="container hero-section mt-4 mb-4 pt-md-4">
-            <div class="row align-items-center min-vh-75">
-                <!-- Left Text Column -->
-                <div class="col-12 col-lg-6 order-1 order-lg-1 mt-5 mt-lg-0 text-center text-lg-start animate-slide-up">
-                    <span class="section-kicker">AVAILABLE FOR OPPORTUNITIES</span>
-                    <h1 class="display-3 fw-bolder mb-3">
-                        Hi, I'm <span class="text-gradient position-relative z-1 d-inline-block">Hasnain Tahir
-                            <!-- Subtle Highlight SVG Curve -->
-                            <svg class="position-absolute bottom-0 start-0 z-n1 w-100" viewBox="0 0 100 20" preserveAspectRatio="none" style="height: 15px; fill: rgba(14, 165, 233, 0.22);"><path d="M0 10 Q 50 20 100 10 L 100 20 L 0 20 Z"></path></svg>
-                        </span><br>
-                        <span class="typewriter-text" aria-live="polite"></span>
-                    </h1>
-
-                    <!-- Mobile Profile Image Display -->
-                    <div class="mobile-hero-image d-lg-none position-relative text-center my-4">
-                        <img src="images/pick/hasnain.png" alt="Hasnain Tahir - MERN Stack Developer Profile" class="img-fluid hero-img border border-3 border-white">
-                        <div class="hero-badge hero-badge-react-dev"><img class="hero-badge-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" aria-hidden="true"><span>React Developer</span></div>
-                        <div class="hero-badge hero-badge-fullstack"><img class="hero-badge-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" aria-hidden="true"><span>MERN Stack Developer</span></div>
-                    </div>
-
-                    <p class="lead mb-4" style="font-weight: 400; max-width: 580px; margin: 0 auto 1.5rem auto;">
-                        I build clean, responsive, and conversion-focused digital experiences for brands and businesses. My focus is on elegant interfaces, strong user experience, and modern web solutions that turn ideas into results.
-                    </p>
-                    
-                    <!-- Social Links Ribbon -->
-                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start mb-4">
-                        <a href="https://www.facebook.com/Rao%20Hasnain" class="social-link" aria-label="Facebook Profile" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
-                        <a href="https://www.instagram.com/Rao%20Hasnain" class="social-link" aria-label="Instagram Profile" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-                        <a href="https://www.linkedin.com/in/rao-hasnain" class="social-link" aria-label="LinkedIn Profile" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
-                        <a href="https://wa.me/923413500838" class="social-link" aria-label="WhatsApp Contact" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
-                    </div>
-                    
-                    <!-- Hero CTA Buttons -->
-                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-                        <a href="#contact" class="btn btn-primary btn1 px-5 py-3 rounded-pill fw-bold">Contact Me <i class="bi bi-arrow-right ms-2"></i></a>
-                        <!-- Download CV placeholder link (replace href with your CV PDF path) -->
-                        <a href="#contact" class="btn btn-outline-primary btn1 px-5 py-3 rounded-pill fw-bold" download="Hasnain-Tahir-CV.pdf" title="Download CV">Download CV <i class="bi bi-download ms-2"></i></a>
-                    </div>
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Get to know me</p>
+                    <h2>About Me</h2>
                 </div>
-
-                <!-- Right Desktop Profile Image Column with 3D Tilt Wrapper -->
-                <div class="col-12 col-lg-6 order-2 order-lg-2 d-none d-lg-block text-center position-relative mb-5 mb-lg-0">
-                    <!-- Soft Radial Background Glow -->
-                    <div class="position-absolute top-50 start-50 translate-middle gradient-blob z-n1"></div>
-                    
-                    <div class="hero-tilt-wrapper">
-                        <div class="image-wrapper d-inline-block position-relative z-1">
-                            <img src="images/pick/hasnain.png" alt="Hasnain Tahir - MERN Stack Developer Profile" class="img-fluid hero-img border border-3 border-white">
-                        </div>
-                        <!-- Floating Glass Badges with Parallax Depth -->
-                        <div class="hero-badge hero-badge-react-dev"><img class="hero-badge-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" aria-hidden="true"><span>React Developer</span></div>
-                        <div class="hero-badge hero-badge-fullstack"><img class="hero-badge-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" aria-hidden="true"><span>MERN Stack Developer</span></div>
+                <div class="about-grid">
+                    <div class="about-photo reveal">
+                        <img src="images/pick/profile.jpg" alt="Hasnain Tahir portrait" width="896" height="1200" loading="lazy">
+                    </div>
+                    <div class="about-text reveal">
+                        <h3>MERN Stack Developer</h3>
+                        <p>I am a MERN Stack Developer building responsive and reliable web applications. I create polished interfaces with HTML, CSS, JavaScript and React, then connect them to Node.js, Express.js, REST APIs and databases.</p>
+                        <p>My focus is clean code, practical user experiences and complete solutions — from the first screen a visitor sees to the database behind it.</p>
+                        <ul class="highlights">
+                            <li><strong>Frontend</strong><span>Responsive, mobile-first interfaces</span></li>
+                            <li><strong>Backend</strong><span>Node.js &amp; Express.js REST APIs</span></li>
+                            <li><strong>Database</strong><span>MongoDB &amp; MySQL data modelling</span></li>
+                            <li><strong>Workflow</strong><span>Git &amp; GitHub, clean structured code</span></li>
+                        </ul>
+                        <a class="btn" href="#contact">Let&rsquo;s Work Together</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Me Section -->
-    <section id="about" class="mt-5 py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="section-kicker">GET TO KNOW ME</span>
-                <h1 class="text-primary main3">About Me</h1>
-                <p class="text-muted">Learn more about my skills, experience &amp; approach to modern web development.</p>
-            </div>
-            <div class="row align-items-center g-5">
-                <div class="col-12 col-md-5 text-center order-1 order-md-1 mb-4 mb-md-0">
-                    <img src="images/pick/hasnain.png" alt="Hasnain Tahir working as a MERN Stack Developer" class="about-profile-img img-fluid" loading="lazy">
+        <!-- Projects -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Selected work</p>
+                    <h2>Projects</h2>
+                    <p class="section-sub">Real projects from my GitHub — open any card to see the code.</p>
                 </div>
-                <div class="col-12 col-md-7 order-2 order-md-2">
-                    <h2 class="fw-bold mb-3">MERN Stack Developer</h2>
-                    <p class="text-muted mb-4 fs-6">
-                        I am a MERN Stack Developer building responsive and reliable web applications. I create polished interfaces with HTML, CSS, JavaScript, and Bootstrap, then connect them to Node.js, Express.js, APIs, and databases.
-                        My focus is clean code, practical user experiences, and complete solutions from frontend to backend.
-                    </p>
-
-                    <!-- Skill Badges -->
-                    <div class="d-flex flex-wrap gap-2 mb-4">
-                        <span class="about-skill-badge">HTML5</span>
-                        <span class="about-skill-badge">CSS3</span>
-                        <span class="about-skill-badge">JavaScript</span>
-                        <span class="about-skill-badge">Responsive Design</span>
-                        <span class="about-skill-badge">Node.js</span>
-                        <span class="about-skill-badge">Express.js</span>
-                        <span class="about-skill-badge">API Developer</span>
-                        <span class="about-skill-badge">C / C++</span>
-                        <span class="about-skill-badge">MongoDB</span>
-                        <span class="about-skill-badge">MySQL</span>
-                    </div>
-
-                    <!-- Interactive Animated Stats Counter Grid -->
-                    <div class="stats-grid">
-                        <div class="stat-item card-3d">
-                            <div class="stat-number" data-target="15" data-suffix="+">0<span>+</span></div>
-                            <p class="stat-label">Projects Completed</p>
+                <div class="cards">
+                    <article class="card reveal">
+                        <p class="card-type">Web Application</p>
+                        <h3>Rana Mobile</h3>
+                        <p>A web project for a mobile shop, built with JavaScript — product-focused pages with a clean, responsive layout.</p>
+                        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                        <a class="card-link" href="https://github.com/hasnain-0707/Rana-Mobile" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+                    </article>
+                    <article class="card reveal">
+                        <p class="card-type">Web Application</p>
+                        <h3>Online Transport Service</h3>
+                        <p>An online transport service website with service pages and a responsive interface designed for everyday users.</p>
+                        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                        <a class="card-link" href="https://github.com/hasnain-0707/online-transport-service" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+                    </article>
+                    <article class="card reveal">
+                        <p class="card-type">Portfolio Website</p>
+                        <h3>Personal Portfolio</h3>
+                        <p>This portfolio website — responsive design, SEO setup and Google Search Console indexing, deployed live on Vercel.</p>
+                        <ul class="tags"><li>JavaScript</li><li>SEO</li><li>Vercel</li></ul>
+                        <div class="card-links">
+                            <a class="card-link" href="https://hasnain-nine.vercel.app/" target="_blank" rel="noopener">Live Site &rarr;</a>
+                            <a class="card-link" href="https://github.com/hasnain-0707/hasnain" target="_blank" rel="noopener">GitHub &rarr;</a>
                         </div>
-                        <div class="stat-item card-3d">
-                            <div class="stat-number" data-target="12" data-suffix="+">0<span>+</span></div>
-                            <p class="stat-label">Tech &amp; Tools</p>
-                        </div>
-                        <div class="stat-item card-3d">
-                            <div class="stat-number" data-target="2" data-suffix="+">0<span>+</span></div>
-                            <p class="stat-label">Years Experience</p>
-                        </div>
-                        <div class="stat-item card-3d">
-                            <div class="stat-number" data-target="100" data-suffix="%">0<span>%</span></div>
-                            <p class="stat-label">Client Focus</p>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Selected Projects Section with 3D Tilt Cards -->
-    <section id="projects" class="projects-section container-fluid">
-        <div class="section-heading text-center mt-5 mb-5">
-            <span class="section-kicker">SELECTED WORK</span>
-            <h1 class="text-primary main3">Projects built with purpose</h1>
-            <p class="text-muted">A few recent ideas turned into useful digital experiences.</p>
-        </div>
-        <div class="row g-4 justify-content-center px-2 px-md-4">
-            <!-- Project 1: E-commerce Platform -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-                <div class="card project-card card-3d w-100">
-                    <div class="card-img-top">
-                        <img src="images/pick/download (11).jpg" alt="E-commerce Platform full-stack web application showcase" class="img-fluid" loading="lazy">
-                    </div>
-                    <div class="card-body project-body align-items-start">
-                        <span class="project-type">WEB APPLICATION</span>
-                        <h2>E-commerce Platform</h2>
-                        <p>A full-featured e-commerce platform with a responsive storefront, product browsing, and a scalable backend foundation built with JavaScript and Bootstrap.</p>
-                        <div class="w-100 mt-auto pt-2">
-                            <!-- Placeholder link: replace href with live demo or GitHub repository URL -->
-                            <a href="#projects" class="btn btn-primary project-action rounded-pill w-100" target="_blank" rel="noopener">View Project <i class="bi bi-arrow-up-right ms-1"></i></a>
-                        </div>
-                    </div>
+        <!-- Services -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">What I do</p>
+                    <h2>Services</h2>
+                </div>
+                <div class="cards">
+                    <article class="card reveal">
+                        <p class="card-num">01</p>
+                        <h3>Web Development</h3>
+                        <p>Custom websites and web applications with HTML, CSS, JavaScript and React — fast loading and easy to use on every screen.</p>
+                    </article>
+                    <article class="card reveal">
+                        <p class="card-num">02</p>
+                        <h3>Backend &amp; API Development</h3>
+                        <p>Reliable server-side features with Node.js and Express.js, REST APIs and database integration with MongoDB or MySQL.</p>
+                    </article>
+                    <article class="card reveal">
+                        <p class="card-num">03</p>
+                        <h3>Responsive Design</h3>
+                        <p>Interfaces that look and work beautifully on desktop, tablet and mobile, with consistent colours and clear typography.</p>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <!-- Project 2: Bank Management System -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-                <div class="card project-card card-3d w-100">
-                    <div class="card-img-top">
-                        <img src="images/pick/download (9).jpg" alt="Bank Management System responsive interface showcase" class="img-fluid" loading="lazy">
+        <!-- Skills -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">My toolkit</p>
+                    <h2>Skills</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-group reveal">
+                        <h3>Frontend</h3>
+                        <ul class="tags tags-lg">
+                            <li>HTML5</li><li>CSS3</li><li>JavaScript</li>
+                            <li>React</li><li>Bootstrap</li><li>Responsive Design</li>
+                        </ul>
                     </div>
-                    <div class="card-body project-body align-items-start">
-                        <span class="project-type">DESKTOP APPLICATION</span>
-                        <h2>Bank Management System</h2>
-                        <p>A banking management system focused on customer records, account workflows, and transaction operations with a responsive Bootstrap interface.</p>
-                        <div class="w-100 mt-auto pt-2">
-                            <!-- Placeholder link: replace href with live demo or GitHub repository URL -->
-                            <a href="#projects" class="btn btn-primary project-action rounded-pill w-100" target="_blank" rel="noopener">View Project <i class="bi bi-arrow-up-right ms-1"></i></a>
-                        </div>
+                    <div class="skill-group reveal">
+                        <h3>Backend</h3>
+                        <ul class="tags tags-lg">
+                            <li>Node.js</li><li>Express.js</li><li>REST APIs</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3>Database</h3>
+                        <ul class="tags tags-lg">
+                            <li>MongoDB</li><li>MySQL</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3>Tools</h3>
+                        <ul class="tags tags-lg">
+                            <li>Git</li><li>GitHub</li><li>VS Code</li><li>Postman</li>
+                        </ul>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Project 3: EasyPasy App -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-                <div class="card project-card card-3d w-100">
-                    <div class="card-img-top">
-                        <img src="images/pick/download (10).jpg" alt="EasyPasy digital payments mobile concept showcase" class="img-fluid" loading="lazy">
-                    </div>
-                    <div class="card-body project-body align-items-start">
-                        <span class="project-type">MOBILE CONCEPT</span>
-                        <h2>EasyPasy App</h2>
-                        <p>A digital payments app concept with a clear mobile-first experience, intuitive payment flows, and a foundation ready for API integration.</p>
-                        <div class="w-100 mt-auto pt-2">
-                            <!-- Placeholder link: replace href with live demo or GitHub repository URL -->
-                            <a href="#projects" class="btn btn-primary project-action rounded-pill w-100" target="_blank" rel="noopener">View Project <i class="bi bi-arrow-up-right ms-1"></i></a>
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Get in touch</p>
+                    <h2>Contact Me</h2>
+                    <p class="section-sub">Have a project in mind? Message me on WhatsApp, email me, or use the form — it opens your email app with the message ready to send.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <div class="contact-item">
+                            <h3>Email</h3>
+                            <p><a href="mailto:hasnanrao50@gmail.com">hasnanrao50@gmail.com</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Phone / WhatsApp</h3>
+                            <p><a href="tel:+923413500838">+92 341 3500838</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>GitHub</h3>
+                            <p><a href="https://github.com/hasnain-0707" target="_blank" rel="noopener">github.com/hasnain-0707</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>LinkedIn</h3>
+                            <p><a href="https://www.linkedin.com/in/rao-hasnain" target="_blank" rel="noopener">linkedin.com/in/rao-hasnain</a></p>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services-section container-fluid mt-5">
-        <div class="section-heading text-center">
-            <span class="section-kicker">WHAT I DO</span>
-            <h1 class="text-primary main3">Services for modern brands</h1>
-            <p class="text-muted">From first sketch to final launch, I create digital work that feels considered.</p>
-        </div>
-        <div class="row g-4 justify-content-center px-2 px-md-4 mt-2">
-            <!-- Service 1: Web Development -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-                <div class="card service-card card-3d w-100">
-                    <span class="service-number">01</span>
-                    <div class="service-icon"><i class="bi bi-display"></i></div>
-                    <h2>Web Development</h2>
-                    <p>Custom web applications built with modern technologies like JS, HTML, CSS and Bootstrap for strong performance and user experience.</p>
-                </div>
-            </div>
-
-            <!-- Service 2: Backend & API Development (Fixed icon: bi-server) -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-                <div class="card service-card card-3d w-100">
-                    <span class="service-number">02</span>
-                    <div class="service-icon"><i class="bi bi-server"></i></div>
-                    <h2>Backend &amp; API Development</h2>
-                    <p>Reliable server-side features, REST APIs, and database integrations that connect user interfaces to useful products.</p>
-                </div>
-            </div>
-
-            <!-- Service 3: Responsive Design -->
-            <div class="col-12 col-md-6 col-lg-4 d-flex">
-                <div class="card service-card card-3d w-100">
-                    <span class="service-number">03</span>
-                    <div class="service-icon"><i class="bi bi-phone"></i></div>
-                    <h2>Responsive Design</h2>
-                    <p>Interfaces that look and function beautifully across desktop, tablet, and mobile screens.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section with 3D Flip Card Effect -->
-    <section id="skills" class="skills-section container-fluid mt-5 py-5">
-        <div class="skills-heading text-center mb-5">
-            <span class="section-kicker">MY TOOLKIT</span>
-            <h1 class="text-primary main3">Skills that bring ideas to life</h1>
-            <p class="text-muted">A practical mix of development, problem-solving, and creative design.</p>
-        </div>
-
-        <div class="skills-categories px-3">
-            <!-- Frontend Skills -->
-            <section class="skill-category-section" aria-labelledby="frontend-skills-title">
-                <h2 id="frontend-skills-title" class="skill-group-title"><i class="bi bi-window-stack" aria-hidden="true"></i> Frontend</h2>
-                <div class="skill-tech-grid">
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 Icon" loading="lazy"><h3>HTML5</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 Icon" loading="lazy"><h3>CSS3</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Icon" loading="lazy"><h3>JavaScript</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap Icon" loading="lazy"><h3>Bootstrap</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Icon" loading="lazy"><h3>React</h3></article>
-                    <article class="skill-tech-card"><i class="bi bi-phone" aria-hidden="true"></i><h3>Responsive Design</h3></article>
-                </div>
-            </section>
-
-            <!-- Backend Skills -->
-            <section class="skill-category-section" aria-labelledby="backend-skills-title">
-                <h2 id="backend-skills-title" class="skill-group-title"><i class="bi bi-server" aria-hidden="true"></i> Backend</h2>
-                <div class="skill-tech-grid">
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js Icon" loading="lazy"><h3>Node.js</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js Icon" loading="lazy"><h3>Express.js</h3></article>
-                    <article class="skill-tech-card"><i class="bi bi-code-slash" aria-hidden="true"></i><h3>C / C++</h3></article>
-                    <article class="skill-tech-card"><i class="bi bi-braces" aria-hidden="true"></i><h3>REST APIs</h3></article>
-                    <article class="skill-tech-card"><i class="bi bi-shield-lock" aria-hidden="true"></i><h3>Authentication</h3></article>
-                </div>
-            </section>
-
-            <!-- Databases -->
-            <section class="skill-category-section" aria-labelledby="database-skills-title">
-                <h2 id="database-skills-title" class="skill-group-title"><i class="bi bi-database" aria-hidden="true"></i> Databases</h2>
-                <div class="skill-tech-grid">
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB Icon" loading="lazy"><h3>MongoDB</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL Icon" loading="lazy"><h3>MySQL</h3></article>
-                </div>
-            </section>
-
-            <!-- Tools & Workflow -->
-            <section class="skill-category-section" aria-labelledby="tools-skills-title">
-                <h2 id="tools-skills-title" class="skill-group-title"><i class="bi bi-tools" aria-hidden="true"></i> Tools</h2>
-                <div class="skill-tech-grid">
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code Icon" loading="lazy"><h3>VS Code</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git Icon" loading="lazy"><h3>Git</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub Icon" loading="lazy"><h3>GitHub</h3></article>
-                    <article class="skill-tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman Icon" loading="lazy"><h3>Postman</h3></article>
-                </div>
-            </section>
-        </div>
-    </section>
-
-    <!-- Technologies Marquee (Continuous Loop, Pauses on Hover) -->
-    <section class="tech-stack-section py-5" aria-labelledby="tech-stack-title">
-        <div class="container">
-            <div class="text-center mb-4">
-                <span class="tech-stack-kicker">TOOLS OF THE TRADE</span>
-                <h2 id="tech-stack-title" class="main3">Technologies I work with</h2>
-                <p class="text-muted">A closer look at the languages, platforms, and tools behind my work.</p>
-            </div>
-            <div class="tech-card-viewport" aria-label="Technologies and tools marquee">
-                <div class="tech-card-grid">
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy"><h4>HTML5</h4><span>Frontend</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy"><h4>CSS3</h4><span>Frontend</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy"><h4>JavaScript</h4><span>Frontend</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" loading="lazy"><h4>Bootstrap</h4><span>Frontend</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy"><h4>React</h4><span>Frontend</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy"><h4>Node.js</h4><span>Backend</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js" loading="lazy"><h4>Express.js</h4><span>Backend</span></article>
-                    <article class="tech-card"><i class="bi bi-code-slash tech-card-icon" aria-hidden="true"></i><h4>C / C++</h4><span>Programming</span></article>
-                    <article class="tech-card"><i class="bi bi-braces tech-card-icon" aria-hidden="true"></i><h4>REST APIs</h4><span>Backend</span></article>
-                    <article class="tech-card"><i class="bi bi-shield-lock tech-card-icon" aria-hidden="true"></i><h4>Authentication</h4><span>Backend</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy"><h4>MongoDB</h4><span>Database</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy"><h4>MySQL</h4><span>Database</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" loading="lazy"><h4>VS Code</h4><span>Tool</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy"><h4>Git</h4><span>Tool</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" loading="lazy"><h4>GitHub</h4><span>Tool</span></article>
-                    <article class="tech-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman" loading="lazy"><h4>Postman</h4><span>Tool</span></article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section container-fluid mt-5 py-5">
-        <div class="container">
-            <div class="section-heading text-center mb-5">
-                <span class="section-kicker">LET'S CONNECT</span>
-                <h1 class="text-primary main3">Let’s make something meaningful</h1>
-                <p class="text-muted fs-5">Have an idea in mind? Share the details and let’s turn it into a polished digital experience.</p>
-            </div>
-
-            <div class="row align-items-stretch g-5">
-                <!-- Contact Information Panel -->
-                <div class="col-12 col-md-5">
-                    <div class="contact-panel card-3d">
-                        <span class="contact-eyebrow">CONTACT DETAILS</span>
-                        <h3 class="mb-3 fw-bold">Start a conversation</h3>
-                        <p class="contact-intro text-muted mb-4">I’m open to freelance projects, creative collaborations, and thoughtful conversations about the web.</p>
-                        
-                        <!-- Phone -->
-                        <div class="contact-item mb-4">
-                            <div class="contact-icon text-primary">
-                                <i class="bi bi-telephone"></i>
-                            </div>
-                            <div>
-                                <h5>Phone</h5>
-                                <p class="mb-0"><a href="tel:+923413500838">+92 341 3500838</a></p>
-                            </div>
-                        </div>
-
-                        <!-- Email -->
-                        <div class="contact-item mb-4">
-                            <div class="contact-icon text-primary">
-                                <i class="bi bi-envelope"></i>
-                            </div>
-                            <div>
-                                <h5>Email</h5>
-                                <p class="mb-0"><a href="mailto:hasnanrao50@gmail.com">hasnanrao50@gmail.com</a></p>
-                            </div>
-                        </div>
-
-                        <!-- Location (Consistent Bhakkar Spelling) -->
-                        <div class="contact-item mb-4">
-                            <div class="contact-icon text-primary">
-                                <i class="bi bi-geo-alt-fill"></i>
-                            </div>
-                            <div>
-                                <h5>Location</h5>
-                                <p class="mb-0">Bhakkar, Pakistan</p>
-                            </div>
-                        </div>
-
-                        <!-- Social Media Links -->
-                        <h5 class="mb-3 mt-4 fw-bold">Follow Me</h5>
-                        <div class="d-flex gap-3 contact-socials">
-                            <a href="https://www.facebook.com/Rao%20Hasnain" class="social-link" title="Facebook" target="_blank" rel="noopener">
-                                <i class="bi bi-facebook"></i>
-                            </a>
-                            <a href="https://www.instagram.com/Rao%20Hasnain" class="social-link" title="Instagram" target="_blank" rel="noopener">
-                                <i class="bi bi-instagram"></i>
-                            </a>
-                            <a href="https://twitter.com/" class="social-link" title="Twitter" target="_blank" rel="noopener">
-                                <i class="bi bi-twitter"></i>
-                            </a>
-                            <a href="https://wa.me/923413500838" class="social-link" title="WhatsApp" target="_blank" rel="noopener">
-                                <i class="bi bi-whatsapp"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Formspree Contact Form -->
-                <div class="col-12 col-md-7">
-                    <form id="contact-form" action="https://formspree.io/f/xljjplyd" method="post" class="contact-form card-3d">
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Your Name</label>
-                            <input type="text" class="form-control form-control-lg" id="name" name="name" placeholder="Enter your full name" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Your Email</label>
-                            <input type="email" class="form-control form-control-lg" id="email" name="_replyto" placeholder="Enter your email address" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="subject" class="form-label">Subject</label>
-                            <input type="text" class="form-control form-control-lg" id="subject" name="_subject" placeholder="Project discussion / Hi" required>
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="message" class="form-label">Message</label>
-                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell me about your project or how I can help..." required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
-                            <i class="bi bi-send me-2"></i>Send Message
-                        </button>
+                    <form class="contact-form reveal" id="contact-form">
+                        <label for="cf-name">Your name</label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                        <label for="cf-email">Your email</label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                        <label for="cf-message">Message</label>
+                        <textarea id="cf-message" name="message" rows="5" required></textarea>
+                        <button class="btn" type="submit">Send via Email</button>
+                        <p class="form-note" id="form-note" role="status"></p>
                     </form>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer Information Section -->
-    <footer class="footer-section mt-5">
-        <div class="container">
-            <div class="row text-center text-md-start g-4">
-                <div class="col-12 col-md-3 mb-3">
-                    <h5 class="fw-bold">About Me</h5>
-                    <p>I am a MERN Stack Developer creating responsive interfaces, reliable APIs, and practical web applications from frontend to backend.</p>
-                </div>
-
-                <div class="col-12 col-md-3 mb-3">
-                    <h5 class="fw-bold">Quick Links</h5>
-                    <p class="mb-1"><a href="#home">Home</a></p>
-                    <p class="mb-1"><a href="#about">About</a></p>
-                    <p class="mb-1"><a href="#projects">Portfolio</a></p>
-                    <p class="mb-1"><a href="#skills">Skills</a></p>
-                    <p class="mb-1"><a href="#contact">Contact</a></p>
-                </div>
-
-                <div class="col-12 col-md-3 mb-3">
-                    <h5 class="fw-bold">Contact Info</h5>
-                    <p class="mb-1"><i class="bi bi-telephone text-primary me-2"></i>+92 341 3500838</p>
-                    <p class="mb-1"><i class="bi bi-envelope text-primary me-2"></i>hasnanrao50@gmail.com</p>
-                    <p class="mb-1"><i class="bi bi-geo-alt-fill text-primary me-2"></i>Bhakkar, Pakistan</p>
-                </div>
-
-                <div class="col-12 col-md-3 mb-3">
-                    <h5 class="fw-bold">Follow Me</h5>
-                    <div class="d-flex justify-content-center justify-content-md-start gap-2 footer-socials">
-                        <a href="https://www.instagram.com/Rao%20Hasnain" aria-label="Instagram Profile" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-                        <a href="https://www.facebook.com/Rao%20Hasnain" aria-label="Facebook Profile" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
-                        <a href="https://twitter.com/" aria-label="Twitter Profile" target="_blank" rel="noopener"><i class="bi bi-twitter"></i></a>
-                        <a href="https://wa.me/923413500838" aria-label="WhatsApp Contact" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom text-center mt-4">
-            <div class="container">
-                <p class="mb-0">&copy; 2026 Hasnain Tahir | All Rights Reserved</p>
-            </div>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <p class="brand">Hasnain Tahir<span>.</span></p>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <p class="footer-note">&copy; <span id="year">2026</span> Hasnain Tahir — MERN Stack Developer</p>
         </div>
     </footer>
 
-    <!-- Back to Top Floating Button -->
-    <a href="#home" id="back-to-top" class="back-to-top" aria-label="Back to top">
-        <i class="bi bi-chevron-up"></i>
-    </a>
-
-    <!-- Libraries: Bootstrap 5, Three.js, Lenis, GSAP + ScrollTrigger, VanillaTilt -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
-
-    <!-- Modular Application Scripts -->
-    <script src="js/three-scene.js"></script>
-    <script src="js/animations.js"></script>
     <script src="js/main.js"></script>
-
 </body>
+
 </html>

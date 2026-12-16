@@ -21,7 +21,11 @@ const mimeTypes = {
     '.woff': 'font/woff',
     '.woff2': 'font/woff2',
     '.ttf': 'font/ttf',
-    '.eot': 'application/vnd.ms-fontobject'
+    '.eot': 'application/vnd.ms-fontobject',
+    '.xml': 'application/xml; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
+    '.webp': 'image/webp',
+    '.avif': 'image/avif'
 };
 
 // Create server
@@ -43,15 +47,10 @@ const server = http.createServer((req, res) => {
         pathname = '/index.html';
     }
 
-    // Route handling for specific paths
-    if (pathname === '/about') {
-        pathname = '/potifoile2about.html';
-    } else if (pathname === '/projects' || pathname === '/portfolio') {
-        pathname = '/potifoile2contant.html';
-    } else if (pathname === '/skills') {
-        pathname = '/potifoile2skill.html';
-    } else if (pathname === '/contact') {
-        pathname = '/potifoile2contant.html';
+    // Single-page site: section routes serve the portfolio page.
+    // (The browser keeps the path; in-page anchors handle scrolling.)
+    if (['/about', '/projects', '/portfolio', '/services', '/skills', '/contact'].includes(pathname)) {
+        pathname = '/index.html';
     }
 
     // Construct file path
