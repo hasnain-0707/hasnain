@@ -47,6 +47,13 @@ const SERVICES = [
   },
 ];
 
+const PROCESS = [
+  { step: "Understand", text: "Listen to the idea, goals and users first — before writing any code." },
+  { step: "Design", text: "Plan the layout, colours and flow so the interface feels clear." },
+  { step: "Build", text: "Develop clean, responsive code with React, Node.js and databases." },
+  { step: "Deploy", text: "Test, polish and publish live — then improve from real feedback." },
+];
+
 export default function Services() {
   return (
     <section id="services" className="section">
@@ -86,6 +93,25 @@ export default function Services() {
               </ul>
             </article>
           ))}
+        </div>
+        <div className="process reveal">
+          <h3 className="journey-title">
+            How I <span className="grad-text">work</span>
+          </h3>
+          <ol className="process-grid">
+            {PROCESS.map((item, index) => (
+              <li key={item.step} className="process-step">
+                <span className="process-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <strong>{item.step}</strong>
+                <span>{item.text}</span>
+                {index < PROCESS.length - 1 && (
+                  <span className="process-arrow" aria-hidden="true">&rarr;</span>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

@@ -7,6 +7,15 @@ const FACTS = [
   { label: "Focus", value: "Responsive web apps & REST APIs" },
 ];
 
+const JOURNEY = [
+  { step: "Web Foundations", text: "HTML & CSS — structure, layout and styling" },
+  { step: "JavaScript", text: "Making pages interactive and dynamic" },
+  { step: "React", text: "Component-based interfaces with Vite" },
+  { step: "Backend", text: "Node.js & Express.js REST APIs" },
+  { step: "Database", text: "MongoDB & MySQL data modelling" },
+  { step: "Projects & Deployment", text: "GitHub projects, live on Vercel" },
+];
+
 const HIGHLIGHTS = [
   { title: "Frontend", text: "Responsive, mobile-first interfaces with React" },
   { title: "Backend", text: "Node.js & Express.js REST APIs" },
@@ -71,6 +80,26 @@ export default function About() {
               Let&rsquo;s Work Together <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
+        </div>
+        <div className="journey reveal">
+          <h3 className="journey-title">
+            My learning <span className="grad-text">journey</span>
+          </h3>
+          <ol className="timeline">
+            {JOURNEY.map((item, index) => (
+              <li
+                key={item.step}
+                className="timeline-item"
+                style={{ transitionDelay: `${index * 80}ms` }}
+              >
+                <span className="timeline-dot" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <strong>{item.step}</strong>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

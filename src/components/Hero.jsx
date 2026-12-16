@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 const SOCIALS = [
   { href: "https://github.com/hasnain-0707", label: "GitHub" },
   { href: "https://www.linkedin.com/in/rao-hasnain", label: "LinkedIn" },
@@ -10,7 +12,26 @@ const STACK = [
   "JavaScript", "REST APIs", "Responsive UI", "Git & GitHub",
 ];
 
+const ROLES = [
+  "MERN Stack Developer",
+  "React Developer",
+  "Node.js Developer",
+  "UI Builder",
+];
+
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  // Rotate the role line; stay static for reduced-motion visitors.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(
+      () => setRoleIndex((i) => (i + 1) % ROLES.length),
+      2600
+    );
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section id="home" className="hero">
       <div className="container hero-grid">
@@ -23,7 +44,12 @@ export default function Hero() {
           <h1>
             Hasnain <span className="grad-text">Tahir</span>
           </h1>
-          <p className="hero-role">MERN Stack Developer</p>
+          <p className="hero-role">
+            <span className="sr-only">MERN Stack Developer</span>
+            <span className="role-word" key={ROLES[roleIndex]} aria-hidden="true">
+              {ROLES[roleIndex]}
+            </span>
+          </p>
           <p className="hero-intro">
             I build fast, responsive web applications with React, Node.js,
             Express.js and MongoDB — polished interfaces on the frontend,
