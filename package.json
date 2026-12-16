@@ -1,17 +1,23 @@
 {
-  "name": "rao-hasnain-portfolio",
-  "version": "1.0.0",
-  "description": "Rao Hasnain Portfolio Website",
-  "main": "server.js",
+  "name": "hasnain-tahir-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Hasnain Tahir — MERN Stack Developer portfolio, built with React and Vite",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "keywords": [
-    "portfolio",
-    "web-developer"
-  ],
-  "author": "Rao Hasnain",
-  "license": "MIT"
+  "keywords": ["portfolio", "react", "vite", "mern", "web-developer"],
+  "author": "Hasnain Tahir",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0"
+  }
 }
-
