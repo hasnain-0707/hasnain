@@ -4,6 +4,19 @@
   "use strict";
   document.documentElement.classList.add("js");
 
+  // Splash screen: CSS fades it out on its own; JS just removes the
+  // node afterwards so it can never block clicks or scrolling.
+  var splash = document.querySelector(".splash");
+  if (splash) {
+    var removeSplash = function () {
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+    };
+    splash.addEventListener("animationend", function (event) {
+      if (event.animationName === "splash-out") removeSplash();
+    });
+    setTimeout(removeSplash, 2200); // safety net
+  }
+
   // Mobile menu
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");

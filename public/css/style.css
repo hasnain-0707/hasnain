@@ -60,6 +60,89 @@ h1, h2, h3, .brand {
 }
 .skip-link:focus { left: 12px; top: 12px; }
 
+/* ---------- Splash screen ----------
+   Light and CSS-driven: fades itself out after ~1.15s even if
+   JavaScript fails, then stays hidden and click-through. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background:
+    radial-gradient(560px 380px at 22% 18%, rgba(34, 211, 238, 0.16), transparent 65%),
+    radial-gradient(520px 360px at 80% 85%, rgba(20, 184, 166, 0.13), transparent 65%),
+    var(--bg);
+  animation: splash-out 0.45s ease 1.15s forwards;
+}
+.splash-inner { animation: splash-in 0.55s ease both; }
+.splash-monogram {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  box-shadow: 0 0 34px rgba(34, 211, 238, 0.35), inset 0 0 18px rgba(34, 211, 238, 0.15);
+  animation: splash-pulse 1.15s ease-in-out both;
+}
+.splash-name {
+  font-size: clamp(1.9rem, 6vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.splash-role {
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.splash-bar {
+  width: min(210px, 60vw);
+  height: 4px;
+  margin: 30px auto 0;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.splash-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+  animation: splash-load 1.05s ease forwards;
+}
+@keyframes splash-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-pulse {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes splash-load {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
 /* ---------- Header / Nav ---------- */
 .site-header {
   position: fixed;
@@ -436,6 +519,7 @@ h1, h2, h3, .brand {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .hero::before, .hero::after { animation: none; }
   .btn, .card { transition: none; }
+  .splash { display: none; }
 }
 
 /* ---------- Responsive ---------- */
