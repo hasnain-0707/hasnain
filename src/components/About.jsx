@@ -1,5 +1,14 @@
+import SectionHead from "./SectionHead.jsx";
+
+const FACTS = [
+  { label: "Role", value: "MERN Stack Developer" },
+  { label: "Location", value: "Pakistan" },
+  { label: "Core Stack", value: "React · Node.js · Express.js · MongoDB" },
+  { label: "Focus", value: "Responsive web apps & REST APIs" },
+];
+
 const HIGHLIGHTS = [
-  { title: "Frontend", text: "Responsive, mobile-first interfaces" },
+  { title: "Frontend", text: "Responsive, mobile-first interfaces with React" },
   { title: "Backend", text: "Node.js & Express.js REST APIs" },
   { title: "Database", text: "MongoDB & MySQL data modelling" },
   { title: "Workflow", text: "Git & GitHub, clean structured code" },
@@ -9,22 +18,28 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <div className="section-head reveal">
-          <p className="eyebrow">Get to know me</p>
-          <h2>About Me</h2>
-        </div>
+        <SectionHead
+          num="01"
+          label="About"
+          title="Turning ideas into working web products"
+        />
         <div className="about-grid">
           <div className="about-photo reveal">
-            <img
-              src="/images/pick/hasnain.png"
-              alt="Hasnain Tahir portrait"
-              width="559"
-              height="683"
-              loading="lazy"
-            />
+            <div className="portrait-frame portrait-frame-sm">
+              <img
+                src="/images/pick/hasnain.png"
+                alt="Hasnain Tahir portrait"
+                width="559"
+                height="683"
+                loading="lazy"
+              />
+            </div>
           </div>
           <div className="about-text reveal">
-            <h3>MERN Stack Developer</h3>
+            <h3>
+              A developer who cares about the{" "}
+              <span className="grad-text">details</span>
+            </h3>
             <p>
               I am a MERN Stack Developer building responsive and reliable web
               applications. I create polished interfaces with HTML, CSS,
@@ -36,6 +51,14 @@ export default function About() {
               solutions — from the first screen a visitor sees to the database
               behind it.
             </p>
+            <dl className="facts">
+              {FACTS.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
             <ul className="highlights">
               {HIGHLIGHTS.map((item) => (
                 <li key={item.title}>
@@ -45,7 +68,7 @@ export default function About() {
               ))}
             </ul>
             <a className="btn" href="#contact">
-              Let&rsquo;s Work Together
+              Let&rsquo;s Work Together <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </div>

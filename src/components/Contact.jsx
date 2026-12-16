@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SectionHead from "./SectionHead.jsx";
 
 const CONTACT_ITEMS = [
   {
@@ -58,30 +59,20 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <div className="section-head reveal">
-          <p className="eyebrow">Get in touch</p>
-          <h2>Contact Me</h2>
-          <p className="section-sub">
-            Have a project in mind? Message me on WhatsApp, email me, or use
-            the form — it opens your email app with the message ready to send.
-          </p>
-        </div>
+        <SectionHead
+          num="05"
+          label="Get In Touch"
+          title="Let&rsquo;s build something great"
+          sub="Have a project in mind, a question, or an opportunity? Message me on WhatsApp, send an email, or use the form — it opens your email app with the message ready to send."
+        />
         <div className="contact-grid">
           <div className="contact-info reveal">
             {CONTACT_ITEMS.map((item) => (
-              <div className="contact-item" key={item.title}>
+              <a className="contact-item" key={item.title} href={item.href} {...(item.external ? { target: "_blank", rel: "noopener" } : {})}>
                 <h3>{item.title}</h3>
-                <p>
-                  <a
-                    href={item.href}
-                    {...(item.external
-                      ? { target: "_blank", rel: "noopener" }
-                      : {})}
-                  >
-                    {item.text}
-                  </a>
-                </p>
-              </div>
+                <p>{item.text}</p>
+                <span className="contact-arrow" aria-hidden="true">&#8599;</span>
+              </a>
             ))}
           </div>
           <form className="contact-form reveal" onSubmit={handleSubmit}>
@@ -91,6 +82,7 @@ export default function Contact() {
               name="name"
               type="text"
               autoComplete="name"
+              placeholder="Your full name"
               required
               value={form.name}
               onChange={update("name")}
@@ -101,6 +93,7 @@ export default function Contact() {
               name="email"
               type="email"
               autoComplete="email"
+              placeholder="you@example.com"
               required
               value={form.email}
               onChange={update("email")}
@@ -110,12 +103,13 @@ export default function Contact() {
               id="cf-message"
               name="message"
               rows="5"
+              placeholder="Tell me about your project..."
               required
               value={form.message}
               onChange={update("message")}
             />
             <button className="btn" type="submit">
-              Send via Email
+              Send Message <span aria-hidden="true">&rarr;</span>
             </button>
             <p className="form-note" role="status">
               {note}

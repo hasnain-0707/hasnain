@@ -11,6 +11,7 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
   // The inline script in index.html applies the saved theme before
   // first paint (default: dark), so read the starting value from there.
@@ -21,8 +22,15 @@ export default function Header() {
   // Keep the theme-color meta in step with the current mode
   useEffect(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", light ? "#f4f8fc" : "#0b0f19");
+    if (meta) meta.setAttribute("content", light ? "#f7f9fc" : "#070b13");
   }, [light]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Highlight the nav link of the section currently in view
   useEffect(() => {
@@ -56,10 +64,13 @@ export default function Header() {
   };
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <nav className="nav container" aria-label="Main navigation">
-        <a className="brand" href="#home">
-          Hasnain Tahir<span>.</span>
+        <a className="brand" href="#home" aria-label="Hasnain Tahir — home">
+          <span className="brand-mark" aria-hidden="true">HT</span>
+          <span className="brand-name">
+            Hasnain Tahir<span>.</span>
+          </span>
         </a>
         <button
           className="nav-toggle"
