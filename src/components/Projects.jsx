@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import SectionHead from "./SectionHead.jsx";
+import BgWord from "./BgWord.jsx";
 
 const PROJECTS = [
   {
@@ -149,6 +150,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section section-alt">
+      <BgWord word="WORK" side="right" />
       <div className="container">
         <SectionHead
           num="02"

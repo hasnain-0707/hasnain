@@ -1,4 +1,5 @@
 import SectionHead from "./SectionHead.jsx";
+import BgWord from "./BgWord.jsx";
 
 const ICONS = {
   code: (
@@ -57,6 +58,7 @@ const PROCESS = [
 export default function Services() {
   return (
     <section id="services" className="section">
+      <BgWord word="SERVICES" />
       <div className="container">
         <SectionHead
           num="03"

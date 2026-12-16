@@ -1,4 +1,5 @@
 import SectionHead from "./SectionHead.jsx";
+import BgWord from "./BgWord.jsx";
 
 /* Simple hand-drawn brand marks — no external icons or hotlinks. */
 function SkillIcon({ name, color }) {
@@ -186,6 +187,7 @@ const SKILL_GROUPS = [
 export default function Skills() {
   return (
     <section id="skills" className="section section-alt">
+      <BgWord word="SKILLS" side="right" />
       <div className="container">
         <SectionHead
           num="04"
@@ -231,9 +233,12 @@ export default function Skills() {
               <ul className="skill-tiles">
                 {group.skills.map((skill, si) => (
                   <li
-                    className="skill-tile reveal"
+                    className="skill-tile reveal reveal-wave"
                     key={skill.name}
-                    style={{ "--brand": skill.color, "--d": `${120 + si * 70}ms` }}
+                    style={{
+                      "--brand": skill.color,
+                      "--d": `${100 + (si + gi) * 85}ms`,
+                    }}
                   >
                     <span className="skill-icon">
                       <SkillIcon name={skill.name} color={skill.color} />

@@ -58,6 +58,9 @@ export default function Footer() {
             Back to top
           </a>
         </div>
+        <p className="footer-giant" data-footer-giant aria-hidden="true">
+          HASNAIN TAHIR
+        </p>
         <div className="footer-bottom reveal">
           <p>
             &copy; {new Date().getFullYear()} Hasnain Tahir. All rights

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SectionHead from "./SectionHead.jsx";
+import BgWord from "./BgWord.jsx";
 
 const EMAIL = "hasnanrao50@gmail.com";
 
@@ -85,6 +86,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section">
+      <BgWord word="CONTACT" />
       <div className="container">
         <SectionHead
           num="05"

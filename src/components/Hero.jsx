@@ -41,8 +41,27 @@ export default function Hero() {
             Available for freelance projects
           </p>
           <p className="eyebrow">Hello, I&rsquo;m</p>
-          <h1>
-            Hasnain <span className="grad-text">Tahir</span>
+          <h1 className="hero-name" aria-label="Hasnain Tahir">
+            {"Hasnain".split("").map((letter, i) => (
+              <span
+                key={i}
+                className="hero-letter"
+                aria-hidden="true"
+                style={{ "--i": i }}
+              >
+                {letter}
+              </span>
+            ))}{" "}
+            {"Tahir".split("").map((letter, i) => (
+              <span
+                key={i}
+                className="hero-letter grad-text"
+                aria-hidden="true"
+                style={{ "--i": i + 7 }}
+              >
+                {letter}
+              </span>
+            ))}
           </h1>
           <p className="hero-role">
             <span className="sr-only">MERN Stack Developer</span>

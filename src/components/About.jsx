@@ -1,4 +1,5 @@
 import SectionHead from "./SectionHead.jsx";
+import BgWord from "./BgWord.jsx";
 
 const FACTS = [
   { label: "Role", value: "MERN Stack Developer" },
@@ -23,9 +24,22 @@ const HIGHLIGHTS = [
   { title: "Workflow", text: "Git & GitHub, clean structured code" },
 ];
 
+const SCRUB_TEXT =
+  "I am a MERN Stack Developer building responsive and reliable web applications. I create polished interfaces with HTML, CSS, JavaScript and React, then connect them to Node.js, Express.js, REST APIs and databases.";
+
+/* Only numbers that are true on this very page: 3 projects shown,
+   15 technologies listed in Skills, 4 core MERN technologies. */
+const STATS = [
+  { value: 3, label: "Projects Built" },
+  { value: 15, label: "Technologies I Use" },
+  { value: 4, label: "Core MERN Technologies" },
+];
+
 export default function About() {
+  const scrubWords = SCRUB_TEXT.split(" ");
   return (
     <section id="about" className="section">
+      <BgWord word="ABOUT" />
       <div className="container">
         <SectionHead
           num="01"
@@ -49,11 +63,22 @@ export default function About() {
               A developer who cares about the{" "}
               <span className="grad-text">details</span>
             </h3>
-            <p>
-              I am a MERN Stack Developer building responsive and reliable web
-              applications. I create polished interfaces with HTML, CSS,
-              JavaScript and React, then connect them to Node.js, Express.js,
-              REST APIs and databases.
+            <p
+              className="scrub-text"
+              data-scrub
+              aria-label={SCRUB_TEXT}
+              style={{ "--wn": scrubWords.length }}
+            >
+              {scrubWords.map((word, i) => (
+                <span
+                  key={i}
+                  className="scrub-word"
+                  aria-hidden="true"
+                  style={{ "--wi": i }}
+                >
+                  {word}{" "}
+                </span>
+              ))}
             </p>
             <p>
               My focus is clean code, practical user experiences and complete
@@ -81,6 +106,16 @@ export default function About() {
             </a>
           </div>
         </div>
+        <ul className="stats-strip reveal reveal-zoom" aria-label="Portfolio numbers">
+          {STATS.map((stat) => (
+            <li key={stat.label}>
+              <strong className="stat-num" data-count={stat.value}>
+                {stat.value}
+              </strong>
+              <span>{stat.label}</span>
+            </li>
+          ))}
+        </ul>
         <div className="journey">
           <h3 className="journey-title reveal">
             My learning <span className="grad-text">journey</span>

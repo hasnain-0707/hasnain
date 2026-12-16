@@ -9,10 +9,17 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  "keywords": ["portfolio", "react", "vite", "mern", "web-developer"],
+  "keywords": [
+    "portfolio",
+    "react",
+    "vite",
+    "mern",
+    "web-developer"
+  ],
   "author": "Hasnain Tahir",
   "license": "MIT",
   "dependencies": {
+    "lenis": "^1.3.31",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
