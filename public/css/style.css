@@ -396,6 +396,17 @@ h1, h2, h3, .brand {
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .card:hover { transform: translateY(-5px); border-color: var(--accent-dark); }
+.card-img {
+  width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 22px;
+  background: var(--bg-alt);
+}
 .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
 .card p { color: var(--muted); font-size: 0.98rem; }
 .card-type {

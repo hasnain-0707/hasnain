@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">Online Transport Service project cover</title>
+  <desc id="desc">A bus travelling along a mapped route in dark navy and cyan.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f19"/><stop offset="1" stop-color="#102a43"/>
+    </linearGradient>
+    <linearGradient id="bus" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164e63"/><stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="710" cy="55" r="165" fill="#22d3ee" opacity=".10"/>
+  <circle cx="70" cy="410" r="150" fill="#2dd4bf" opacity=".09"/>
+  <g stroke="#24304d" stroke-width="1" opacity=".65">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800M100 0V450M250 0V450M400 0V450M550 0V450M700 0V450"/>
+  </g>
+  <!-- route -->
+  <path d="M92 344C210 250 300 372 420 282S620 150 700 108" fill="none" stroke="#22d3ee" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" opacity=".85"/>
+  <g>
+    <path d="M92 286c-28 0-46 20-46 43 0 34 46 69 46 69s46-35 46-69c0-23-18-43-46-43z" fill="#22d3ee"/>
+    <circle cx="92" cy="330" r="17" fill="#0b0f19"/>
+  </g>
+  <g>
+    <path d="M700 48c-28 0-46 20-46 43 0 34 46 69 46 69s46-35 46-69c0-23-18-43-46-43z" fill="#2dd4bf"/>
+    <circle cx="700" cy="92" r="17" fill="#0b0f19"/>
+  </g>
+  <!-- road -->
+  <path d="M0 450L310 318h210L800 450z" fill="#0e1424"/>
+  <path d="M352 450l58-104M486 450l-48-104" stroke="#334155" stroke-width="4"/>
+  <path d="M414 424l5-28M424 372l4-22" stroke="#e8edf7" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  <!-- bus -->
+  <g>
+    <rect x="205" y="142" width="390" height="190" rx="34" fill="url(#bus)" stroke="#67e8f9" stroke-width="4"/>
+    <path d="M205 238h390v54c0 22-18 40-40 40H245c-22 0-40-18-40-40z" fill="#0f2b3d" opacity=".55"/>
+    <rect x="232" y="166" width="74" height="58" rx="12" fill="#cffafe"/>
+    <rect x="322" y="166" width="74" height="58" rx="12" fill="#cffafe"/>
+    <rect x="412" y="166" width="74" height="58" rx="12" fill="#cffafe"/>
+    <rect x="502" y="166" width="66" height="58" rx="12" fill="#a5f3fc"/>
+    <rect x="232" y="250" width="336" height="14" rx="7" fill="url(#accent)"/>
+    <circle cx="252" cy="292" r="14" fill="#fef9c3"/>
+    <circle cx="548" cy="292" r="14" fill="#fef9c3"/>
+    <rect x="354" y="282" width="92" height="24" rx="8" fill="#0b0f19"/>
+    <path d="M372 294h56" stroke="#67e8f9" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="292" cy="338" r="34" fill="#070b14" stroke="#475569" stroke-width="8"/>
+    <circle cx="508" cy="338" r="34" fill="#070b14" stroke="#475569" stroke-width="8"/>
+    <circle cx="292" cy="338" r="11" fill="#67e8f9"/>
+    <circle cx="508" cy="338" r="11" fill="#67e8f9"/>
+  </g>
+  <text x="72" y="72" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="3" fill="#e8edf7">ONLINE TRANSPORT</text>
+  <text x="74" y="102" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#67e8f9">SERVICE WEBSITE</text>
+</svg>
