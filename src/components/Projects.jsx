@@ -156,7 +156,7 @@ export default function Projects() {
           title="Projects I have built"
           sub="Real projects from my GitHub — click any card to see the details, or open the code and explore how each one is put together."
         />
-        <div className="filter-tabs" role="tablist" aria-label="Filter projects">
+        <div className="filter-tabs reveal" role="tablist" aria-label="Filter projects">
           {FILTERS.map((item) => (
             <button
               key={item}
@@ -173,9 +173,9 @@ export default function Projects() {
         <div className="cards">
           {visible.map((project, index) => (
             <article
-              className="card project-card card-enter"
+              className="card project-card reveal"
               key={project.title}
-              style={{ animationDelay: `${index * 90}ms` }}
+              style={{ "--d": `${index * 130}ms` }}
               onClick={() => setSelected(project)}
             >
               <div className="card-media">

@@ -38,34 +38,95 @@ function ScrollProgress() {
 }
 
 export default function App() {
-  // Reveal on scroll (with safe fallback: everything shows after 4s max).
-  // The .js class on <html> is what lets .reveal start hidden in CSS.
+  // Scroll animations: IntersectionObserver reveal (once, professional),
+  // timeline line fill and light hero parallax. The .js class on <html>
+  // is what lets .reveal start hidden in CSS, so no-JS still shows all.
   useEffect(() => {
     document.documentElement.classList.add("js");
-    const revealEls = document.querySelectorAll(".reveal");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealEls = () => document.querySelectorAll(".reveal:not(.visible)");
     const showAll = () =>
-      revealEls.forEach((el) => el.classList.add("visible"));
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
 
-    if (!("IntersectionObserver" in window)) {
+    if (reduced || !("IntersectionObserver" in window)) {
       showAll();
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+      );
+      const observeNew = () => revealEls().forEach((el) => observer.observe(el));
+      observeNew();
+      // Project filter re-mounts cards: watch for new .reveal nodes.
+      const mo = new MutationObserver(observeNew);
+      mo.observe(document.body, { childList: true, subtree: true });
+      // Safety: anything already in the viewport must never stay hidden.
+      const safety = setInterval(() => {
+        revealEls().forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            el.classList.add("visible");
+            observer.unobserve(el);
           }
         });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-    const safety = setTimeout(showAll, 4000); // never leave content hidden
+      }, 2500);
+      var cleanupReveal = () => {
+        observer.disconnect();
+        mo.disconnect();
+        clearInterval(safety);
+      };
+    }
+
+    // Timeline fill + hero parallax on scroll (rAF-throttled).
+    const timeline = document.querySelector(".timeline");
+    const hero = document.querySelector(".hero");
+    const heroText = document.querySelector(".hero-text");
+    const heroPhoto = document.querySelector(".hero-photo");
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (timeline) {
+        const r = timeline.getBoundingClientRect();
+        const p = reduced
+          ? 1
+          : Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.6 + r.height)));
+        timeline.style.setProperty("--tl-progress", p.toFixed(3));
+      }
+      if (hero && !reduced) {
+        const y = window.scrollY;
+        const h = hero.offsetHeight || 1;
+        if (y < h) {
+          const mobile = window.innerWidth <= 720;
+          const f = mobile ? 0.45 : 1;
+          hero.style.setProperty("--par-orbs", `${(y * 0.16 * f).toFixed(1)}px`);
+          hero.style.setProperty("--par-chip", `${(y * 0.2 * f).toFixed(1)}px`);
+          if (heroPhoto)
+            heroPhoto.style.transform = `translateY(${(y * 0.1 * f).toFixed(1)}px)`;
+          if (heroText) {
+            heroText.style.transform = `translateY(${(-y * 0.07 * f).toFixed(1)}px)`;
+            heroText.style.opacity = String(Math.max(0.15, 1 - (y / h) * 1.15));
+          }
+        }
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      observer.disconnect();
-      clearTimeout(safety);
+      if (typeof cleanupReveal === "function") cleanupReveal();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 

@@ -33,7 +33,7 @@ export default function About() {
           title="Turning ideas into working web products"
         />
         <div className="about-grid">
-          <div className="about-photo reveal">
+          <div className="about-photo reveal reveal-left">
             <div className="portrait-frame portrait-frame-sm">
               <img
                 src="/images/pick/hasnain.png"
@@ -44,7 +44,7 @@ export default function About() {
               />
             </div>
           </div>
-          <div className="about-text reveal">
+          <div className="about-text reveal reveal-right">
             <h3>
               A developer who cares about the{" "}
               <span className="grad-text">details</span>
@@ -69,8 +69,8 @@ export default function About() {
               ))}
             </dl>
             <ul className="highlights">
-              {HIGHLIGHTS.map((item) => (
-                <li key={item.title}>
+              {HIGHLIGHTS.map((item, i) => (
+                <li key={item.title} className="reveal reveal-zoom" style={{ "--d": `${i * 110}ms` }}>
                   <strong>{item.title}</strong>
                   <span>{item.text}</span>
                 </li>
@@ -81,16 +81,16 @@ export default function About() {
             </a>
           </div>
         </div>
-        <div className="journey reveal">
-          <h3 className="journey-title">
+        <div className="journey">
+          <h3 className="journey-title reveal">
             My learning <span className="grad-text">journey</span>
           </h3>
           <ol className="timeline">
             {JOURNEY.map((item, index) => (
               <li
                 key={item.step}
-                className="timeline-item"
-                style={{ transitionDelay: `${index * 80}ms` }}
+                className="timeline-item reveal"
+                style={{ "--d": `${index * 130}ms` }}
               >
                 <span className="timeline-dot" aria-hidden="true">
                   {index + 1}

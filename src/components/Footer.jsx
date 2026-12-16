@@ -19,7 +19,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top">
-          <div className="footer-brand">
+          <div className="footer-brand reveal">
             <p className="brand">
               <span className="brand-mark" aria-hidden="true">HT</span>
               <span className="brand-name">
@@ -31,7 +31,7 @@ export default function Footer() {
               applications with React, Node.js, Express.js and MongoDB.
             </p>
           </div>
-          <nav className="footer-col" aria-label="Footer navigation">
+          <nav className="footer-col reveal" style={{ "--d": "110ms" }} aria-label="Footer navigation">
             <h3>Explore</h3>
             <ul className="footer-links">
               {FOOTER_LINKS.map((link) => (
@@ -41,7 +41,7 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="footer-col">
+          <div className="footer-col reveal" style={{ "--d": "220ms" }}>
             <h3>Connect</h3>
             <ul className="footer-links">
               {SOCIALS.map((social) => (
@@ -53,12 +53,12 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <a className="back-to-top" href="#home" aria-label="Back to top">
+          <a className="back-to-top reveal" style={{ "--d": "330ms" }} href="#home" aria-label="Back to top">
             <span aria-hidden="true">&uarr;</span>
             Back to top
           </a>
         </div>
-        <div className="footer-bottom">
+        <div className="footer-bottom reveal">
           <p>
             &copy; {new Date().getFullYear()} Hasnain Tahir. All rights
             reserved.

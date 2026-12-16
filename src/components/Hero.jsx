@@ -35,7 +35,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="container hero-grid">
-        <div className="hero-text reveal">
+        <div className="hero-text reveal reveal-left" style={{ "--d": "1.25s" }}>
           <p className="availability">
             <span className="availability-dot" aria-hidden="true"></span>
             Available for freelance projects
@@ -74,7 +74,7 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-        <div className="hero-photo reveal">
+        <div className="hero-photo reveal reveal-right" style={{ "--d": "1.4s" }}>
           <div className="portrait-frame">
             <img
               src="/images/pick/hasnain.png"

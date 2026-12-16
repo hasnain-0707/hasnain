@@ -194,7 +194,7 @@ export default function Skills() {
           sub="The MERN stack at the core, with the tools I reach for every day to design, build and ship."
         />
 
-        <div className="core-stack reveal" aria-label="Core MERN stack">
+        <div className="core-stack reveal reveal-zoom" aria-label="Core MERN stack">
           <div className="core-stack-head">
             <p className="core-stack-label">Core stack</p>
             <h3>
@@ -203,11 +203,11 @@ export default function Skills() {
             <p>One language — JavaScript — from the database to the browser.</p>
           </div>
           <div className="core-grid">
-            {CORE_STACK.map((skill) => (
+            {CORE_STACK.map((skill, i) => (
               <article
-                className="core-tile"
+                className="core-tile reveal"
                 key={skill.name}
-                style={{ "--brand": skill.color }}
+                style={{ "--brand": skill.color, "--d": `${150 + i * 120}ms` }}
               >
                 <span className="core-letter" aria-hidden="true">{skill.letter}</span>
                 <span className="skill-icon skill-icon-lg">
@@ -222,18 +222,18 @@ export default function Skills() {
         </div>
 
         <div className="skills-grid">
-          {SKILL_GROUPS.map((group) => (
-            <div className="skill-group reveal" key={group.title}>
+          {SKILL_GROUPS.map((group, gi) => (
+            <div className="skill-group reveal" key={group.title} style={{ "--d": `${(gi % 2) * 130}ms` }}>
               <div className="skill-head">
                 <h3>{group.title}</h3>
                 <p>{group.note}</p>
               </div>
               <ul className="skill-tiles">
-                {group.skills.map((skill) => (
+                {group.skills.map((skill, si) => (
                   <li
-                    className="skill-tile"
+                    className="skill-tile reveal"
                     key={skill.name}
-                    style={{ "--brand": skill.color }}
+                    style={{ "--brand": skill.color, "--d": `${120 + si * 70}ms` }}
                   >
                     <span className="skill-icon">
                       <SkillIcon name={skill.name} color={skill.color} />

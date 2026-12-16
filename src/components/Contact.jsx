@@ -93,8 +93,8 @@ export default function Contact() {
           sub="Have a project in mind, a question, or an opportunity? Message me on WhatsApp, send an email, or use the form — it opens your email app with the message ready to send."
         />
         <div className="contact-grid">
-          <div className="contact-info reveal">
-            <div className="contact-item contact-email">
+          <div className="contact-info">
+            <div className="contact-item contact-email reveal reveal-left">
               <h3>Email</h3>
               <p>
                 <a href={"mailto:" + EMAIL}>{EMAIL}</a>
@@ -108,15 +108,15 @@ export default function Contact() {
                 {copied ? "✓ Copied" : "Copy email"}
               </button>
             </div>
-            {CONTACT_ITEMS.map((item) => (
-              <a className="contact-item" key={item.title} href={item.href} {...(item.external ? { target: "_blank", rel: "noopener" } : {})}>
+            {CONTACT_ITEMS.map((item, i) => (
+              <a className="contact-item reveal reveal-left" style={{ "--d": `${(i + 1) * 110}ms` }} key={item.title} href={item.href} {...(item.external ? { target: "_blank", rel: "noopener" } : {})}>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
                 <span className="contact-arrow" aria-hidden="true">&#8599;</span>
               </a>
             ))}
           </div>
-          <form className="contact-form reveal" onSubmit={handleSubmit} noValidate>
+          <form className="contact-form reveal reveal-right" onSubmit={handleSubmit} noValidate>
             <label htmlFor="cf-name">Your name</label>
             <input
               id="cf-name"

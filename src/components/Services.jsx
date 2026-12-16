@@ -65,8 +65,8 @@ export default function Services() {
           sub="From the first sketch to a deployed product — here is how I can help bring your idea online."
         />
         <div className="cards">
-          {SERVICES.map((service) => (
-            <article className="card service-card reveal" key={service.num}>
+          {SERVICES.map((service, i) => (
+            <article className="card service-card reveal" key={service.num} style={{ "--d": `${i * 130}ms` }}>
               <div className="service-top">
                 <span className="service-icon" aria-hidden="true">
                   <svg
@@ -94,13 +94,13 @@ export default function Services() {
             </article>
           ))}
         </div>
-        <div className="process reveal">
-          <h3 className="journey-title">
+        <div className="process">
+          <h3 className="journey-title reveal">
             How I <span className="grad-text">work</span>
           </h3>
           <ol className="process-grid">
             {PROCESS.map((item, index) => (
-              <li key={item.step} className="process-step">
+              <li key={item.step} className="process-step reveal" style={{ "--d": `${index * 140}ms` }}>
                 <span className="process-num">
                   {String(index + 1).padStart(2, "0")}
                 </span>

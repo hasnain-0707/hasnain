@@ -55,6 +55,7 @@ html[data-theme="light"] .hero::after {
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 20px);
 }
@@ -264,9 +265,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
   animation: hero-grid 24s linear infinite;
 }
 @keyframes hero-orbs {
-  0% { transform: translate3d(-2.5%, -1.5%, 0) scale(1); }
-  50% { transform: translate3d(2%, 2.5%, 0) scale(1.07); }
-  100% { transform: translate3d(3.5%, -2%, 0) scale(1.03); }
+  0% { transform: translate3d(-2.5%, calc(-1.5% + var(--par-orbs, 0px)), 0) scale(1); }
+  50% { transform: translate3d(2%, calc(2.5% + var(--par-orbs, 0px)), 0) scale(1.07); }
+  100% { transform: translate3d(3.5%, calc(-2% + var(--par-orbs, 0px)), 0) scale(1.03); }
 }
 @keyframes hero-grid {
   from { background-position: 0 0, 0 0; }
@@ -367,8 +368,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 .chip-node { bottom: 96px; right: -30px; color: var(--accent-2); animation-delay: 1.2s; }
 .chip-mongo { bottom: 28px; left: -24px; animation-delay: 2.2s; }
 @keyframes chip-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+  0%, 100% { transform: translateY(var(--par-chip, 0px)); }
+  50% { transform: translateY(calc(var(--par-chip, 0px) - 9px)); }
 }
 
 /* Tech marquee strip */
@@ -750,16 +751,63 @@ html[data-theme="light"] .core-role { filter: brightness(0.82); }
   color: var(--muted); font-size: 0.92rem;
 }
 
-/* ---------- Reveal ---------- */
-.js .reveal {
-  opacity: 0; transform: translateY(26px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* ---------- Scroll reveal animations ----------
+   Elements start hidden only when JS is on (.js on <html>), then animate
+   in once when scrolled into view. Animation (not transition) with
+   fill backwards so hover transforms work normally afterwards.
+   Stagger via inline --d delay; direction via modifier classes. */
+.js .reveal { opacity: 0; }
+.js .reveal.visible {
+  opacity: 1;
+  animation: reveal-in 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: var(--d, 0ms);
 }
-.js .reveal.visible { opacity: 1; transform: none; }
+.js .reveal-left { --reveal-from: translateX(-48px); }
+.js .reveal-right { --reveal-from: translateX(48px); }
+.js .reveal-zoom { --reveal-from: translateY(30px) scale(0.94); }
+@keyframes reveal-in {
+  from { opacity: 0; transform: var(--reveal-from, translateY(36px) scale(0.985)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Section headings: label slides, line grows, title rises */
+.js .section-head { opacity: 1; animation: none; }
+.js .section-head .section-label,
+.js .section-head h2,
+.js .section-head .section-sub { opacity: 0; }
+.js .section-head.visible .section-label {
+  opacity: 1; animation: reveal-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  --reveal-from: translateX(-36px);
+}
+.js .section-head.visible .section-line {
+  transform-origin: left;
+  animation: line-grow 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s backwards;
+}
+.js .section-head.visible h2 {
+  opacity: 1; animation: reveal-in 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s backwards;
+  --reveal-from: translateY(34px);
+}
+.js .section-head.visible .section-sub {
+  opacity: 1; animation: reveal-in 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) 0.26s backwards;
+  --reveal-from: translateY(24px);
+}
+@keyframes line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Timeline fill line draws with scroll (--tl-progress set from JS) */
+.timeline::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 2px;
+  background: var(--grad); border-radius: 2px;
+  transform: scaleX(var(--tl-progress, 0)); transform-origin: left;
+}
+.timeline-item .timeline-dot { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.js .timeline-item:not(.visible) .timeline-dot { transform: scale(0.6); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js .section-head .section-label, .js .section-head h2,
+  .js .section-head .section-sub { opacity: 1; transform: none; animation: none; }
+  .timeline::after { transform: none; }
+  .js .timeline-item:not(.visible) .timeline-dot { transform: none; }
   .hero::before, .hero::after, .chip, .stack-track, .availability-dot { animation: none; }
   .btn, .card, .skill-group, .highlights li, .contact-item { transition: none; }
   .splash { display: none; }
@@ -1037,6 +1085,12 @@ html[data-theme="light"] .form-note-success { color: #0d9488; }
     display: block; left: 23px; right: auto; top: 8px; bottom: 8px;
     width: 2px; height: auto;
     background: linear-gradient(var(--accent), var(--accent-2));
+  }
+  .timeline::after {
+    left: 23px; right: auto; top: 8px; bottom: 8px;
+    width: 2px; height: auto;
+    background: linear-gradient(var(--accent), var(--accent-2));
+    transform: scaleY(var(--tl-progress, 0)); transform-origin: top;
   }
   .timeline-item { padding: 6px 0 30px 72px; min-height: 64px; }
   .timeline-item:last-child { padding-bottom: 4px; }
