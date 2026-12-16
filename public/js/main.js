@@ -17,6 +17,33 @@
     setTimeout(removeSplash, 2200); // safety net
   }
 
+  // Dark / light theme toggle (default dark, choice remembered)
+  var themeToggle = document.getElementById("theme-toggle");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeButton() {
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(light));
+      themeToggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    }
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#f4f8fc" : "#0b0f19");
+  }
+  syncThemeButton();
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      if (light) {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+      try {
+        localStorage.setItem("theme", light ? "dark" : "light");
+      } catch (e) { /* storage unavailable: theme still switches */ }
+      syncThemeButton();
+    });
+  }
+
   // Mobile menu
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");
